@@ -1,0 +1,874 @@
+{
+  "experiment": "Agent workflow checkpoint recovery",
+  "date": "2026-12-27",
+  "duration_unit": "seconds",
+  "series_counts": {
+    "initial": 15,
+    "reviewed": 7,
+    "handoff": 4,
+    "relay": 2
+  },
+  "observations": [
+    {
+      "id": 1,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "partition": "sequential",
+        "raft": [
+          "c0",
+          "c1"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.246,
+        "old_readonly_observed_s": 6.189,
+        "new_writable_observed_s": 30.026
+      }
+    },
+    {
+      "id": 2,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "connected-owner",
+        "variant": "base",
+        "owner_calls": 1,
+        "standby_calls": 1,
+        "outcome": "premature_recovery"
+      }
+    },
+    {
+      "id": 3,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "exit",
+        "variant": "fixed",
+        "owner_calls": 1,
+        "standby_calls": 1,
+        "outcome": "recovered",
+        "peer_calls_before_fault": 0,
+        "post_window_renewals": 6,
+        "observed_takeover_after_fault_s": 5.206
+      }
+    },
+    {
+      "id": 4,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "partition",
+        "variant": "fixed",
+        "owner_calls": 1,
+        "standby_calls": 1,
+        "outcome": "recovered",
+        "peer_calls_before_fault": 0,
+        "post_window_renewals": 6,
+        "observed_takeover_after_fault_s": 6.043
+      }
+    },
+    {
+      "id": 5,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "control",
+        "variant": "fixed",
+        "winner": "a",
+        "caller": "suspended",
+        "value": 42,
+        "adapter": "upstream"
+      }
+    },
+    {
+      "id": 6,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "before",
+        "variant": "fixed",
+        "winner": "b",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "sequential",
+        "raft": [
+          "c0",
+          "c1"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p1"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.89,
+        "old_readonly_observed_s": 6.105,
+        "new_writable_observed_s": 29.432,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "running",
+        "claimed_s": 30.581,
+        "completed_s": 34.05
+      }
+    },
+    {
+      "id": 7,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "before",
+        "variant": "base",
+        "winner": "c",
+        "caller": "suspended",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "sequential",
+        "raft": [
+          "c1",
+          "c2"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p1"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.841,
+        "old_readonly_observed_s": 7.745,
+        "new_writable_observed_s": 29.884,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "running",
+        "claimed_s": 31.194,
+        "completed_s": 34.687
+      }
+    },
+    {
+      "id": 8,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "after",
+        "variant": "fixed",
+        "winner": "b",
+        "caller": "error",
+        "value": 42,
+        "adapter": "upstream",
+        "partition": "sequential",
+        "raft": [
+          "c0",
+          "c1"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.272,
+        "old_readonly_observed_s": 5.597,
+        "new_writable_observed_s": 28.955,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "suspended",
+        "claimed_s": 30.129,
+        "completed_s": 33.619
+      }
+    },
+    {
+      "id": 9,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "after",
+        "variant": "base",
+        "winner": "c",
+        "caller": "suspended",
+        "value": 42,
+        "adapter": "upstream",
+        "partition": "sequential",
+        "raft": [
+          "c1",
+          "c2"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.224,
+        "old_readonly_observed_s": 7.102,
+        "new_writable_observed_s": 29.97,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "suspended",
+        "claimed_s": 30.965,
+        "completed_s": 34.413
+      }
+    },
+    {
+      "id": 10,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "before",
+        "variant": "base",
+        "winner": "b",
+        "caller": "exited",
+        "value": 42,
+        "adapter": "upstream",
+        "partition": "sequential",
+        "raft": [
+          "c0",
+          "c2"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.854,
+        "old_readonly_observed_s": 6.29,
+        "new_writable_observed_s": 29.805,
+        "saved_status": "running",
+        "claimed_s": 30.856,
+        "completed_s": 34.309
+      }
+    },
+    {
+      "id": 11,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "before",
+        "variant": "fixed",
+        "winner": "c",
+        "caller": "exited",
+        "value": 42,
+        "adapter": "upstream",
+        "partition": "sequential",
+        "raft": [
+          "c0",
+          "c2"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 4.374,
+        "old_readonly_observed_s": 6.451,
+        "new_writable_observed_s": 28.192,
+        "saved_status": "running",
+        "claimed_s": 29.168,
+        "completed_s": 32.626
+      }
+    },
+    {
+      "id": 12,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "before",
+        "variant": "fixed",
+        "winner": "c",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "overlap",
+        "raft": [
+          "c1",
+          "c0"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p1"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.378,
+        "old_readonly_observed_s": 4.965,
+        "new_writable_observed_s": 34.801,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "running",
+        "claimed_s": 35.758,
+        "completed_s": 39.222
+      }
+    },
+    {
+      "id": 13,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "after",
+        "variant": "fixed",
+        "winner": "b",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "overlap",
+        "raft": [
+          "c0",
+          "c2"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p1"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.929,
+        "old_readonly_observed_s": 6.167,
+        "new_writable_observed_s": 35.219,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "suspended",
+        "claimed_s": 36.439,
+        "completed_s": 39.886
+      }
+    },
+    {
+      "id": 14,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "before",
+        "variant": "fixed",
+        "winner": "b",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "no-majority",
+        "raft": [
+          "c1",
+          "c0"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p1"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "old_readonly_observed_s": 5.713,
+        "isolated_until_s": 39.152,
+        "expired_readonly_audits": 3,
+        "raft_after_reconnect_s": 2.058,
+        "new_writable_after_reconnect_s": 33.919,
+        "claimed_after_reconnect_s": 35.242,
+        "complete_after_reconnect_s": 38.701,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "running",
+        "claimed_s": 74.612,
+        "completed_s": 78.072
+      }
+    },
+    {
+      "id": 15,
+      "series": "initial",
+      "scenario": null,
+      "metrics": {
+        "case": "after",
+        "variant": "fixed",
+        "winner": "c",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "no-majority",
+        "raft": [
+          "c0",
+          "c1"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "old_readonly_observed_s": 5.559,
+        "isolated_until_s": 41.171,
+        "expired_readonly_audits": 3,
+        "raft_after_reconnect_s": 2.67,
+        "new_writable_after_reconnect_s": 35.051,
+        "claimed_after_reconnect_s": 36.047,
+        "complete_after_reconnect_s": 39.524,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "suspended",
+        "claimed_s": 77.464,
+        "completed_s": 80.941
+      }
+    },
+    {
+      "id": 16,
+      "series": "reviewed",
+      "scenario": "quorum-before",
+      "metrics": {
+        "case": "before",
+        "variant": "fixed",
+        "winner": "b",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "no-majority",
+        "raft": [
+          "c0",
+          "c1"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p1"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "old_readonly_observed_s": 6.176,
+        "isolated_until_s": 41.061,
+        "expired_readonly_audits": 3,
+        "raft_after_reconnect_s": 2.074,
+        "new_writable_after_reconnect_s": 34.08,
+        "claimed_after_reconnect_s": 35.044,
+        "complete_after_reconnect_s": 38.563,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "running",
+        "claimed_s": 76.403,
+        "completed_s": 79.922
+      }
+    },
+    {
+      "id": 17,
+      "series": "reviewed",
+      "scenario": "quorum-after",
+      "metrics": {
+        "case": "after",
+        "variant": "fixed",
+        "winner": "c",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "no-majority",
+        "raft": [
+          "c0",
+          "c1"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "old_readonly_observed_s": 5.69,
+        "isolated_until_s": 39.581,
+        "expired_readonly_audits": 3,
+        "raft_after_reconnect_s": 1.504,
+        "new_writable_after_reconnect_s": 33.54,
+        "claimed_after_reconnect_s": 34.473,
+        "complete_after_reconnect_s": 37.943,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "suspended",
+        "claimed_s": 74.292,
+        "completed_s": 77.762
+      }
+    },
+    {
+      "id": 18,
+      "series": "reviewed",
+      "scenario": "joint-before",
+      "metrics": {
+        "case": "before",
+        "variant": "fixed",
+        "winner": "c",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "overlap",
+        "raft": [
+          "c1",
+          "c2"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 4.21,
+        "old_readonly_observed_s": 6.35,
+        "new_writable_observed_s": 35.662,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "running",
+        "claimed_s": 36.758,
+        "completed_s": 40.219
+      }
+    },
+    {
+      "id": 19,
+      "series": "reviewed",
+      "scenario": "joint-after",
+      "metrics": {
+        "case": "after",
+        "variant": "fixed",
+        "winner": "b",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "overlap",
+        "raft": [
+          "c0",
+          "c2"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.335,
+        "old_readonly_observed_s": 5.828,
+        "new_writable_observed_s": 34.408,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "suspended",
+        "claimed_s": 35.622,
+        "completed_s": 39.074
+      }
+    },
+    {
+      "id": 20,
+      "series": "reviewed",
+      "scenario": "control",
+      "metrics": {
+        "case": "control",
+        "variant": "fixed",
+        "winner": "a",
+        "caller": "suspended",
+        "value": 42,
+        "adapter": "upstream"
+      }
+    },
+    {
+      "id": 21,
+      "series": "reviewed",
+      "scenario": "before",
+      "metrics": {
+        "case": "before",
+        "variant": "fixed",
+        "winner": "c",
+        "caller": "error",
+        "value": 42,
+        "adapter": "pool",
+        "partition": "sequential",
+        "raft": [
+          "c1",
+          "c2"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p1"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.921,
+        "old_readonly_observed_s": 5.822,
+        "new_writable_observed_s": 29.302,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "running",
+        "claimed_s": 30.31,
+        "completed_s": 33.791
+      }
+    },
+    {
+      "id": 22,
+      "series": "reviewed",
+      "scenario": "after",
+      "metrics": {
+        "case": "after",
+        "variant": "fixed",
+        "winner": "c",
+        "caller": "error",
+        "value": 42,
+        "adapter": "upstream",
+        "partition": "sequential",
+        "raft": [
+          "c2",
+          "c0"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p1"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 4.992,
+        "old_readonly_observed_s": 6.435,
+        "new_writable_observed_s": 28.236,
+        "shutdown_code": "57P01",
+        "stale_updates": 0,
+        "saved_status": "suspended",
+        "claimed_s": 29.339,
+        "completed_s": 32.799
+      }
+    },
+    {
+      "id": 23,
+      "series": "handoff",
+      "scenario": "lease-success",
+      "metrics": {
+        "case": "success",
+        "variant": "lease",
+        "new_call_still_running": true,
+        "owner_calls": 1,
+        "peer_calls": 1,
+        "retained_recovery": false,
+        "deadline_moved_by_old_owner": true,
+        "old_status": "succeeded",
+        "replacement_status": "succeeded",
+        "replacement_observed_s": 5.419
+      }
+    },
+    {
+      "id": 24,
+      "series": "handoff",
+      "scenario": "lease-failure",
+      "metrics": {
+        "case": "failure",
+        "variant": "lease",
+        "new_call_still_running": true,
+        "owner_calls": 1,
+        "peer_calls": 1,
+        "retained_recovery": false,
+        "deadline_moved_by_old_owner": true,
+        "old_status": "failed",
+        "replacement_status": "succeeded",
+        "replacement_observed_s": 5.247
+      }
+    },
+    {
+      "id": 25,
+      "series": "handoff",
+      "scenario": "both-success",
+      "metrics": {
+        "case": "success",
+        "variant": "both",
+        "new_call_still_running": true,
+        "owner_calls": 1,
+        "peer_calls": 1,
+        "retained_recovery": true,
+        "deadline_moved_by_old_owner": false,
+        "old_status": "failed",
+        "replacement_status": "succeeded",
+        "replacement_observed_s": 5.643
+      }
+    },
+    {
+      "id": 26,
+      "series": "handoff",
+      "scenario": "both-failure",
+      "metrics": {
+        "case": "failure",
+        "variant": "both",
+        "new_call_still_running": true,
+        "owner_calls": 1,
+        "peer_calls": 1,
+        "retained_recovery": true,
+        "deadline_moved_by_old_owner": false,
+        "old_status": "failed",
+        "replacement_status": "succeeded",
+        "replacement_observed_s": 5.248
+      }
+    },
+    {
+      "id": 27,
+      "series": "relay",
+      "scenario": "before",
+      "metrics": {
+        "partition": "overlap",
+        "raft": [
+          "c0",
+          "c2"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p1"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 4.085,
+        "old_readonly_observed_s": 6.112,
+        "new_writable_observed_s": 35.655,
+        "case": "before",
+        "first": "c",
+        "winner": "b",
+        "record_by": "b",
+        "saved_status": "suspended",
+        "path": "resume",
+        "value": 42,
+        "first_claim_s": 36.68,
+        "second_claim_s": 85.855,
+        "second_after_exit_s": 45.325,
+        "second_after_expiry_s": 0.405,
+        "completed_s": 85.921
+      }
+    },
+    {
+      "id": 28,
+      "series": "relay",
+      "scenario": "after",
+      "metrics": {
+        "partition": "overlap",
+        "raft": [
+          "c2",
+          "c0"
+        ],
+        "term": [
+          2,
+          3
+        ],
+        "pg": [
+          "p0",
+          "p2"
+        ],
+        "timeline": [
+          1,
+          2
+        ],
+        "raft_observed_s": 3.591,
+        "old_readonly_observed_s": 6.161,
+        "new_writable_observed_s": 35.128,
+        "case": "after",
+        "first": "c",
+        "winner": "b",
+        "record_by": "c",
+        "saved_status": "completed",
+        "path": "publish",
+        "value": 42,
+        "first_claim_s": 36.192,
+        "second_claim_s": 85.115,
+        "second_after_exit_s": 45.203,
+        "second_after_expiry_s": 0.102,
+        "completed_s": 85.138
+      }
+    }
+  ]
+}
